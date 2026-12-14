@@ -1,0 +1,60 @@
+# Day-1 Pilot P1: Gemma 4 26B-A4B-it single-GPU mixed VLM SFT (1-img + 2-img + text/inline-tool replay).
+# Launch: halo launch sft gemma_trace/configs/pilot_p1_sft_mixed.yaml -n 1
+
+# --- Model (local symlinked 560-token snapshot built by prepare_model_560.py) ---
+model_name_or_path: /tmp/gemma-4-26B-A4B-it-560
+attn_implementation: sdpa
+moe_balancing: none
+
+# --- Parallelism ---
+expert_parallel_size: 1
+fp32_experts: false
+
+# --- Dataset (scene-disjoint train/test; NO tools_field on vision path!) ---
+dataset:
+  - /mnt/halo/data/pilots/p1_sft_mixed
+conversation_field: messages
+images_field: images
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+pad_token: <pad>
+
+# --- Sequence & batch (batch_size=2 deliberately exercises mixed [image, text] & [1-img, 2-img] collation!) ---
+packing: false
+max_length: 3072
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 1
+max_steps: 20
+
+# --- Optimizer & precision ---
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 2
+gradient_checkpointing: true
+bf16: true
+
+# --- PEFT (language attention only) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# --- Output & logging ---
+output_dir: /mnt/halo/checkpoints/pilot_p1_sft_mixed
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 20
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+log_decoded_samples: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 42

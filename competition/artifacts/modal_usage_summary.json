@@ -1,0 +1,51 @@
+{
+  "schema_version": "halo-modal-usage-summary-v1",
+  "track": "ft-gemma",
+  "measurement_scope": "historical_local_stage_receipts",
+  "source_sha256": {
+    "modal_usage_summary": "7326540fca0b2f18edcd8f3b1ab4b86fe2c3c96401675b9be91bb4bd2757e210"
+  },
+  "note": "B200 totals cover only recorded stages. Minutes use decimal half-up rounding. VQA cache time is separate. L4 file modification spans are lower bounds on elapsed intervals. Dashboard billing totals are unavailable.",
+  "verified_timing_totals": {
+    "verified_b200_stage_seconds_from_local_receipts": 1229.1,
+    "verified_b200_gpu_hours_from_local_receipts": 0.3414,
+    "verified_vqa_cache_pass_seconds": 64.9,
+    "l4_factory_sum_volume_mtime_span_minutes_lower_bound": 178.65,
+    "billed_total_gpu_hours_modal_dashboard": null,
+    "billed_total_usd_modal_dashboard": null,
+    "verified_b200_stage_minutes_from_local_receipts": 20.49
+  },
+  "modal_runs_by_category": {
+    "pilot_training_staging_b200": {
+      "verified_stage_seconds_in_snapshot": 112.4,
+      "seconds_by_stage": {
+        "prepare_560": 15.7,
+        "concise_replay": 96.7
+      }
+    },
+    "base_frontier_evals_b200": {
+      "run_count": 3,
+      "runs_with_verified_stage_seconds": 1,
+      "verified_stage_seconds": 1116.7,
+      "seconds_by_stage": {
+        "prepare_560": 18.0,
+        "general_check": 135.2,
+        "real_val.P0": 170.0,
+        "real_val.P1": 166.4,
+        "synth_val_01.P0": 365.7,
+        "synth_val_01.P1": 235.8,
+        "tless_recognition_sanity": 25.6
+      }
+    },
+    "vqa_cache_and_replay_prep": {
+      "verified_elapsed_seconds_cached_pass": 64.9,
+      "verify_splits_passed": true,
+      "verify_splits_total_violations": 0
+    },
+    "blender_cycles_l4_render_runs": {
+      "run_count": 14,
+      "runs_with_manifest_or_diag": 13,
+      "sum_volume_mtime_span_minutes_lower_bound": 178.65
+    }
+  }
+}
