@@ -1,0 +1,350 @@
+{
+  "schema_version": "acc2-public-six-receipt-v1",
+  "protocol": "public_6bench",
+  "public_6bench_repro": "WITHHELD",
+  "measurement_only": true,
+  "measurement_status": "PASS",
+  "anonymous_access_verified": false,
+  "revision_pins_verified": false,
+  "historical_7bench_protocol": "not_run_on_6bench_subset",
+  "checksums_verified": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "eval_repo": "BlackCat1337/gemma-trace-v5-eval",
+  "eval_repo_revision": "ee789e082a46623f68fba98a250b2ec1cb9d9ae5",
+  "input_sha256": {
+    "tless_real_val.tar.gz": "671695f59ec867a3ea93661711913f31fcb8ffc0c2c7647affc9c751f3a0fafd",
+    "ycbv_sealed_cf_real.tar.gz": "e4b88ca68702ac49ab81720a880fcf8ce4b9df3143597db93f95fc60a146c344",
+    "v5_cf_synth_p4d.tar.gz": "373441b781f1f534e45bb89b6b1b1706ad126a8f02294556a46a88b3d17f859c",
+    "freeform_real_panel_sealed.tar.gz": "d27328c598464d17cb3c76bee5f3d35bde5228043dfdfd0705b58a4cccc1c204"
+  },
+  "external_revisions": {
+    "erqa": "6bf393250b0981c3f6dd77eb58b6d6879038633f",
+    "robospatial_home": "7ef1b43b20087ef284e0e9017ef51dd143814c59"
+  },
+  "arms": {
+    "base": {
+      "model": "Qwen/Qwen3.5-9B",
+      "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "model_is_local": false,
+      "public_6bench_repro": "WITHHELD",
+      "measurement_status": "PASS",
+      "anonymous_access_verified": false,
+      "anonymous_model_files_checked": 0,
+      "checksums_verified": true,
+      "revision_pins_verified": false,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell",
+      "model_load_seconds": 69.01,
+      "total_eval_wall_seconds": 1963.303,
+      "benchmarks": {
+        "tless": {
+          "n_items": 180,
+          "primary_metric": "t2_t3_scene_macro_pct",
+          "per_seed_pct": {
+            "42": 55.716,
+            "43": 55.716,
+            "44": 55.716
+          },
+          "mean_pct": 55.716,
+          "U_plus_pct": 100.0,
+          "F_plus_pct": 0.0
+        },
+        "ycbv": {
+          "n_items": 119,
+          "primary_metric": "t2_t3_scene_macro_pct",
+          "per_seed_pct": {
+            "42": 61.25,
+            "43": 61.25,
+            "44": 61.25
+          },
+          "mean_pct": 61.25
+        },
+        "cf_synth": {
+          "n_items": 157,
+          "primary_metric": "cf_bundle_acc_pct",
+          "per_seed_pct": {
+            "42": 0.0,
+            "43": 0.0,
+            "44": 0.0
+          },
+          "mean_pct": 0.0
+        },
+        "erqa": {
+          "n_items": 400,
+          "primary_metric": "native_acc_pct",
+          "per_seed_pct": {
+            "42": 45.25,
+            "43": 45.25,
+            "44": 45.25
+          },
+          "mean_pct": 45.25
+        },
+        "robospatial_home": {
+          "n_items": 228,
+          "primary_metric": "native_acc_pct",
+          "per_seed_pct": {
+            "42": 60.965,
+            "43": 60.965,
+            "44": 60.965
+          },
+          "mean_pct": 60.965
+        },
+        "freeform": {
+          "n_items": 236,
+          "primary_metric": "scene_macro_acc_pct",
+          "per_seed_pct": {
+            "42": 16.25,
+            "43": 16.25,
+            "44": 16.25
+          },
+          "mean_pct": 16.25
+        }
+      },
+      "n_predictions": 3960,
+      "missing_predictions": 0
+    },
+    "final": {
+      "model": "BlackCat1337/lucid-qwen35-9b",
+      "model_revision": "d0b6059f9c6eed3768916658e256a3693d231c6f",
+      "model_is_local": true,
+      "public_6bench_repro": "WITHHELD",
+      "measurement_status": "PASS",
+      "anonymous_access_verified": false,
+      "anonymous_model_files_checked": 0,
+      "checksums_verified": true,
+      "revision_pins_verified": false,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell",
+      "model_load_seconds": 2.604,
+      "total_eval_wall_seconds": 1014.114,
+      "benchmarks": {
+        "tless": {
+          "n_items": 180,
+          "primary_metric": "t2_t3_scene_macro_pct",
+          "per_seed_pct": {
+            "42": 59.135,
+            "43": 59.135,
+            "44": 59.135
+          },
+          "mean_pct": 59.135,
+          "U_plus_pct": 77.419,
+          "F_plus_pct": 0.0
+        },
+        "ycbv": {
+          "n_items": 119,
+          "primary_metric": "t2_t3_scene_macro_pct",
+          "per_seed_pct": {
+            "42": 73.333,
+            "43": 73.333,
+            "44": 73.333
+          },
+          "mean_pct": 73.333
+        },
+        "cf_synth": {
+          "n_items": 157,
+          "primary_metric": "cf_bundle_acc_pct",
+          "per_seed_pct": {
+            "42": 52.5,
+            "43": 52.5,
+            "44": 52.5
+          },
+          "mean_pct": 52.5
+        },
+        "erqa": {
+          "n_items": 400,
+          "primary_metric": "native_acc_pct",
+          "per_seed_pct": {
+            "42": 47.5,
+            "43": 47.5,
+            "44": 47.5
+          },
+          "mean_pct": 47.5
+        },
+        "robospatial_home": {
+          "n_items": 228,
+          "primary_metric": "native_acc_pct",
+          "per_seed_pct": {
+            "42": 70.614,
+            "43": 70.614,
+            "44": 70.614
+          },
+          "mean_pct": 70.614
+        },
+        "freeform": {
+          "n_items": 236,
+          "primary_metric": "scene_macro_acc_pct",
+          "per_seed_pct": {
+            "42": 70.833,
+            "43": 70.833,
+            "44": 70.833
+          },
+          "mean_pct": 70.833
+        }
+      },
+      "n_predictions": 3960,
+      "missing_predictions": 0
+    }
+  },
+  "benchmarks": {
+    "tless": {
+      "primary_metric": "t2_t3_scene_macro_pct",
+      "base_mean_pct": 55.716,
+      "final_mean_pct": 59.135,
+      "delta_mean_pp": 3.419
+    },
+    "ycbv": {
+      "primary_metric": "t2_t3_scene_macro_pct",
+      "base_mean_pct": 61.25,
+      "final_mean_pct": 73.333,
+      "delta_mean_pp": 12.083,
+      "paired_bootstrap_95ci_pp": {
+        "42": {
+          "point": 12.083,
+          "ci_low": 1.562,
+          "ci_high": 25.521,
+          "ci_admissible": true,
+          "n_scenes": 12,
+          "n_boot": 10000
+        },
+        "43": {
+          "point": 12.083,
+          "ci_low": 1.562,
+          "ci_high": 25.521,
+          "ci_admissible": true,
+          "n_scenes": 12,
+          "n_boot": 10000
+        },
+        "44": {
+          "point": 12.083,
+          "ci_low": 1.562,
+          "ci_high": 25.521,
+          "ci_admissible": true,
+          "n_scenes": 12,
+          "n_boot": 10000
+        }
+      }
+    },
+    "cf_synth": {
+      "primary_metric": "cf_bundle_acc_pct",
+      "base_mean_pct": 0.0,
+      "final_mean_pct": 52.5,
+      "delta_mean_pp": 52.5
+    },
+    "erqa": {
+      "primary_metric": "native_acc_pct",
+      "base_mean_pct": 45.25,
+      "final_mean_pct": 47.5,
+      "delta_mean_pp": 2.25
+    },
+    "robospatial_home": {
+      "primary_metric": "native_acc_pct",
+      "base_mean_pct": 60.965,
+      "final_mean_pct": 70.614,
+      "delta_mean_pp": 9.649
+    },
+    "freeform": {
+      "primary_metric": "scene_macro_acc_pct",
+      "base_mean_pct": 16.25,
+      "final_mean_pct": 70.833,
+      "delta_mean_pp": 54.583
+    }
+  },
+  "n_predictions": 7920,
+  "missing_predictions": 0,
+  "arm": "qwen",
+  "started_utc": "2026-12-14T01:20:40+00:00",
+  "completed_utc": "2026-12-14T02:11:44+00:00",
+  "anonymous_attempt": {
+    "public_6bench_repro": "FAIL",
+    "failure": "anonymous_access_blocked",
+    "returncode": 1
+  },
+  "anonymous_failure": "anonymous_access_blocked",
+  "job_status": "PASS",
+  "failure": null,
+  "failed_stage": null,
+  "scope": "Authorized RTX PRO 6000 measurement on the public six-benchmark inputs. Anonymous repro remains withheld during manual access approval.",
+  "access_evidence": {
+    "schema_version": "v5-public-six-anonymous-preflight-v1",
+    "scope": "Anonymous empty-cache preflight only. The model requires manual approval. No predictions or GPU measurements.",
+    "track": "ft-hf",
+    "model": "BlackCat1337/lucid-qwen35-9b",
+    "requested_revision": "d0b6059f9c6eed3768916658e256a3693d231c6f",
+    "protocol": "public_6bench",
+    "execution": "not_run",
+    "observed_utc": "2026-12-12T07:24:24.516908+00:00",
+    "anonymous_preflight": {
+      "schema_version": "v5-public-6bench-repro",
+      "protocol": "public_6bench",
+      "public_6bench_repro": "FAIL",
+      "historical_7bench_protocol": "not_run_on_6bench_subset",
+      "measurement_only": false,
+      "measurement_status": "NOT_RUN",
+      "anonymous_access_verified": false,
+      "revision_pins_verified": false,
+      "checksums_verified": false,
+      "failure": "anonymous_access_blocked",
+      "eval_repo": "BlackCat1337/gemma-trace-v5-eval",
+      "eval_repo_revision": "ee789e082a46623f68fba98a250b2ec1cb9d9ae5",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "returncode": 1
+    },
+    "finetune_eval_preflight": {
+      "schema_version": "v5-public-6bench-repro",
+      "protocol": "public_6bench",
+      "public_6bench_repro": "FAIL",
+      "historical_7bench_protocol": "not_run_on_6bench_subset",
+      "measurement_only": false,
+      "measurement_status": "NOT_RUN",
+      "anonymous_access_verified": false,
+      "revision_pins_verified": false,
+      "checksums_verified": false,
+      "failure": "anonymous_access_blocked",
+      "eval_repo": "BlackCat1337/gemma-trace-v5-eval",
+      "eval_repo_revision": "ee789e082a46623f68fba98a250b2ec1cb9d9ae5",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "returncode": 1
+    },
+    "historical_7bench_protocol": "not_run_on_6bench_subset",
+    "public_6bench_repro": "FAIL",
+    "measurement_status": "NOT_RUN",
+    "anonymous_access_verified": false
+  },
+  "track": "ft-hf",
+  "requested_revision": "d0b6059f9c6eed3768916658e256a3693d231c6f",
+  "staged_files_verified": 14,
+  "staged_weight_sha256": [
+    "19aa388f867ab2e3bad2af926d30b27594e8b0126105d6f29c526c3cf8036f09",
+    "4088a68d3f1e02005ab3c243df11bb6c6739166e7613ac12f6125cdee1f9607a",
+    "ba1e1efd8433cac365a7793a4c021265578158ba46bf47fd75c55e2b89d41e5f",
+    "ece228685600a90493c82d62fcdc0168a290c59af401e7911cc68a4e9f7d4cc9"
+  ],
+  "model_staging": "Authorized read-only transfer. LFS SHA-256 and Git file identities checked against the exact repository revision.",
+  "runtime_versions": {
+    "accelerate": "1.11.0",
+    "datasets": "5.0.1",
+    "flash-linear-attention": "0.6.0",
+    "huggingface_hub": "1.33.0",
+    "nvidia-cublas": "13.8.0.4",
+    "nvidia-nccl-cu13": "2.31.2",
+    "peft": "0.22.0",
+    "python": "3.12.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2",
+    "whitehalo": "1.3.0"
+  },
+  "gpu_stop_rc": 0,
+  "source_receipt_sha256": "732895ebc2bd1b0ccd5da030ec239e594412a82e03aef0992ba7369d096decee"
+}

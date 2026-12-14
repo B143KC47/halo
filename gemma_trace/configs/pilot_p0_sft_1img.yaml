@@ -1,0 +1,60 @@
+# Day-1 Pilot P0: Gemma 4 26B-A4B-it single-GPU VLM LoRA SFT (1-image rows, 20 steps).
+# Launch: halo launch sft gemma_trace/configs/pilot_p0_sft_1img.yaml -n 1
+
+# --- Model (local symlinked 560-token snapshot built by prepare_model_560.py) ---
+model_name_or_path: /tmp/gemma-4-26B-A4B-it-560
+attn_implementation: sdpa
+moe_balancing: none
+
+# --- Parallelism ---
+expert_parallel_size: 1
+fp32_experts: false
+
+# --- Dataset (scene-disjoint train/test already saved; omit test_size) ---
+dataset:
+  - /mnt/halo/data/pilots/p0_sft_1img
+conversation_field: messages
+images_field: images
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+pad_token: <pad>
+
+# --- Sequence & batch ---
+packing: false
+max_length: 3072
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 2
+max_steps: 20
+
+# --- Optimizer & precision ---
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 2
+gradient_checkpointing: true
+bf16: true
+
+# --- PEFT (language attention only; Halo excludes vision tower Gemma4ClippableLinear) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# --- Output & logging ---
+output_dir: /mnt/halo/checkpoints/pilot_p0_sft_1img
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 20
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+log_decoded_samples: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 42

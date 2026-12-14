@@ -1,0 +1,114 @@
+{
+  "schema": "halo-ocid-majority-v1",
+  "seed": 42,
+  "showcase": "ft-hf",
+  "judges": [
+    "deepseek/deepseek-v3.2",
+    "meta-llama/llama-4-maverick",
+    "cohere/command-a"
+  ],
+  "scope": "Measured OCID panel. The companion script ships a separate synthetic example.",
+  "unit": "Each completed judge-item record grades three masked answers. Retries and request counts are outside this summary.",
+  "non_unanimous_definition": "Count a question once if base or tuned has a split vote. Shuffled-only splits are excluded.",
+  "scene_metric": "Mean of per-scene accuracies, equal scene weights. The interval clusters by scene.",
+  "items_per_track": 236,
+  "scenes_per_track": 60,
+  "hidden_items_per_track": 24,
+  "judge_item_records": 2124,
+  "candidate_ratings": 6372,
+  "tracks": {
+    "ft-gemma": {
+      "model": "gemma",
+      "judge_item_records": 708,
+      "candidate_ratings": 2124,
+      "non_unanimous_items": 18,
+      "base_split_items": 17,
+      "tuned_split_items": 5,
+      "both_split_items": 4,
+      "fleiss_kappa_base_and_tuned": 0.9065,
+      "scene_delta_pp": -1.25,
+      "scene_ci95_pp": [
+        -4.583,
+        2.5
+      ],
+      "automated_scene_delta_pp": 2.917,
+      "independent_panel_clause3": "FAIL",
+      "base": {
+        "majority_correct": 186,
+        "automated_correct": 155,
+        "majority_only_correct": 31,
+        "automated_only_correct": 0,
+        "hidden_majority_correct": 5
+      },
+      "tuned": {
+        "majority_correct": 184,
+        "automated_correct": 161,
+        "majority_only_correct": 23,
+        "automated_only_correct": 0,
+        "hidden_majority_correct": 1
+      }
+    },
+    "ft-hf": {
+      "model": "qwen",
+      "judge_item_records": 708,
+      "candidate_ratings": 2124,
+      "non_unanimous_items": 38,
+      "base_split_items": 32,
+      "tuned_split_items": 7,
+      "both_split_items": 1,
+      "fleiss_kappa_base_and_tuned": 0.8802,
+      "scene_delta_pp": 14.583,
+      "scene_ci95_pp": [
+        8.75,
+        20.833
+      ],
+      "automated_scene_delta_pp": 51.667,
+      "independent_panel_clause3": "PASS",
+      "base": {
+        "majority_correct": 131,
+        "automated_correct": 44,
+        "majority_only_correct": 90,
+        "automated_only_correct": 3,
+        "hidden_majority_correct": 0
+      },
+      "tuned": {
+        "majority_correct": 167,
+        "automated_correct": 167,
+        "majority_only_correct": 4,
+        "automated_only_correct": 4,
+        "hidden_majority_correct": 0
+      }
+    },
+    "ft-mistral": {
+      "model": "ministral",
+      "judge_item_records": 708,
+      "candidate_ratings": 2124,
+      "non_unanimous_items": 31,
+      "base_split_items": 24,
+      "tuned_split_items": 11,
+      "both_split_items": 4,
+      "fleiss_kappa_base_and_tuned": 0.8932,
+      "scene_delta_pp": 4.583,
+      "scene_ci95_pp": [
+        -1.667,
+        10.833
+      ],
+      "automated_scene_delta_pp": 21.667,
+      "independent_panel_clause3": "FAIL",
+      "base": {
+        "majority_correct": 146,
+        "automated_correct": 78,
+        "majority_only_correct": 73,
+        "automated_only_correct": 5,
+        "hidden_majority_correct": 5
+      },
+      "tuned": {
+        "majority_correct": 156,
+        "automated_correct": 130,
+        "majority_only_correct": 27,
+        "automated_only_correct": 1,
+        "hidden_majority_correct": 3
+      }
+    }
+  }
+}

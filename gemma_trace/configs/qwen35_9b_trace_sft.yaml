@@ -1,0 +1,54 @@
+# LucidQwen (ft-hf): Qwen/Qwen3.5-9B Vision-Frozen LM-Only LoRA SFT inside Unmodified Halo 1.3.0.
+# Reference: examples/sft/qwen3_5/qwen3.5-9b-vl-docvqa.yaml
+# Launch (via standalone zero-credential CLI): python -m gemma_trace.train.run_halo_sft_repro ...
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-9B
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+  - /tmp/qwen35_arm_h/hf_dataset
+conversation_field: messages
+images_field: images
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- Sequence & batch (eff batch 16; 6,094 rows * 1 epoch = 381 steps) ---
+packing: false
+max_length: 4096
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1.0
+
+# --- Optimizer & precision ---
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.05
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+bf16: true
+
+# --- PEFT (strictly language_model attention + linear_attn only; 0 MLP memorization, model.visual.* stays 100% frozen) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|linear_attn\.(in_proj_qkv|in_proj_z|out_proj))'
+
+# --- Output & logging ---
+output_dir: /tmp/qwen35_sft_adapter
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+log_decoded_samples: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 43

@@ -1,0 +1,265 @@
+{
+  "schema": "qwen-public-train-rehearsal-v1",
+  "scope": "CPU public inputs, config, and split checks only. No model weights, no training, no predictions.",
+  "train": "dbc65148ad3eab2e937c198f36daeac37f38a957",
+  "eval": "ee789e082a46623f68fba98a250b2ec1cb9d9ae5",
+  "base": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "verified_data_archives": 10,
+  "dataset": {
+    "effective_rows": 5776,
+    "unique_rows": 5456,
+    "visual_rows": 5136,
+    "text_rows_unique": 320,
+    "replay_repeat": 2,
+    "train_by_domain": {
+      "synthetic": 3612,
+      "real": 1524,
+      "replay": 640
+    },
+    "assembly_fingerprint": "feec19c1553a5804628bc0f5"
+  },
+  "split": {
+    "hard_violations": 0,
+    "exact_hits": 0,
+    "ngram8_hits": 0,
+    "train_rows_checked": 5776,
+    "raw_total_violations": 22,
+    "diagnostic_spatial_text_4gram_count": 22,
+    "process_exit_code": 1,
+    "general_text_items": 120,
+    "ocr_omitted": true,
+    "hard_check_passed": true
+  },
+  "candidate_script_sha256": "a16311c0830deee0fdc1408af37ce026b46120271ac904624a910b21af5c0978",
+  "candidate": "q35_pub5776_r32_lr2e5_s43",
+  "computation": "CPU input assembly only",
+  "train_repo": "BlackCat1337/gemma-trace-v5-train",
+  "eval_repo": "BlackCat1337/gemma-trace-v5-eval",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "interpretation": "The unmodified split checker exited 1. It counted 22 shared four-word phrases between visual training and synthetic development questions. The declared hard checks found no exact or eight-word matches. These are separate results.",
+  "ngram_panels": {
+    "synth_val": 461,
+    "real_val": 180,
+    "general_check": 120,
+    "train_visual": 5136,
+    "train_replay": 320
+  },
+  "ngram_overlap": {
+    "4": {
+      "synth_val": {
+        "visual": 22,
+        "text": 0,
+        "total": 22
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "5": {
+      "synth_val": {
+        "visual": 6,
+        "text": 0,
+        "total": 6
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "6": {
+      "synth_val": {
+        "visual": 2,
+        "text": 0,
+        "total": 2
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "7": {
+      "synth_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "8": {
+      "synth_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "9": {
+      "synth_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "10": {
+      "synth_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "12": {
+      "synth_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    },
+    "16": {
+      "synth_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "real_val": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      },
+      "general_check": {
+        "visual": 0,
+        "text": 0,
+        "total": 0
+      }
+    }
+  },
+  "ngram_method": "N-gram overlap after the release split checker normalization. Unique phrases per train and validation partition pair.",
+  "evaluation_checks": {
+    "checked_utc": "2026-12-12T08:18:50.978444+00:00",
+    "training_rows": 5456,
+    "train_distinct_rgb": 2357,
+    "scope": "Only question and input image hashes. Upright RGB content, original file bytes, two question normalization schemes, horizontal difference hash with a maximum Hamming distance of 4. These tests cannot rule out semantic similarity.",
+    "evaluation": {
+      "packaged_four": {
+        "rows": 692,
+        "distinct_rgb": 664,
+        "intersecting_rgb": 0,
+        "intersecting_file_sha256": 0,
+        "intersecting_question_case_whitespace": 0,
+        "intersecting_question_and_images": 0,
+        "intersecting_question_external_norm": 0,
+        "min_dhash_distance": 1,
+        "unique_perceptual_hashes_at_distance_le_4": 25
+      },
+      "FlagEval/ERQA": {
+        "rows": 400,
+        "distinct_rgb": 530,
+        "intersecting_rgb": 0,
+        "intersecting_file_sha256": 0,
+        "intersecting_question_case_whitespace": 0,
+        "intersecting_question_and_images": 0,
+        "intersecting_question_external_norm": 0,
+        "min_dhash_distance": 4,
+        "unique_perceptual_hashes_at_distance_le_4": 1
+      },
+      "chanhee-luke/RoboSpatial-Home": {
+        "rows": 228,
+        "distinct_rgb": 41,
+        "intersecting_rgb": 0,
+        "intersecting_file_sha256": 0,
+        "intersecting_question_case_whitespace": 0,
+        "intersecting_question_and_images": 0,
+        "intersecting_question_external_norm": 0,
+        "min_dhash_distance": 8,
+        "unique_perceptual_hashes_at_distance_le_4": 0
+      }
+    }
+  },
+  "screening": {
+    "method": "Compare upright RGB images and horizontal reflections. Screen pairs at dHash distance <= 4, DCT-63 distance <= 8 or DCT-255 distance <= 20. Flag DCT-255 distance <= 20 or 64 x 64 normalized grayscale L1 <= 0.10. For flat pairs use raw grayscale L1 <= 2.5 instead.",
+    "original_dhash4_pairs": 61,
+    "screened_pair_orientations": 2177,
+    "secondary_matches": 0,
+    "panel_counts": {
+      "packaged_four": {
+        "pairs": 2170,
+        "flagged": 0
+      },
+      "erqa": {
+        "pairs": 7,
+        "flagged": 0
+      },
+      "home": {
+        "pairs": 0,
+        "flagged": 0
+      }
+    }
+  },
+  "limitations": "No claim about semantic overlap, common object classes, or upstream pretraining. The original release used 6094 effective training rows. These checks cover the filtered 5776-row recipe and cannot reproduce the historical weights."
+}
