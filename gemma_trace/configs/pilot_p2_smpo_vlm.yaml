@@ -1,0 +1,66 @@
+# Day-1 Pilot P2: Stage-1 merged -> Stage-2 reference-free VLM SMPO (60% 1-view + 40% 2-view, ΔL == 0).
+# Launch: halo launch smpo gemma_trace/configs/pilot_p2_smpo_vlm.yaml -n 1
+# NOTE: Never use resume_from_checkpoint across Stage-1 -> Stage-2; load merged Stage-1 checkpoint + fresh LoRA.
+
+# --- Model (merged Stage-1 checkpoint with 560 processor_config.json preserved) ---
+model_name_or_path: /tmp/pilot_p1_merged
+attn_implementation: sdpa
+moe_balancing: none
+
+# --- Parallelism ---
+expert_parallel_size: 1
+fp32_experts: false
+
+# --- Dataset (VLM SMPO auto-reads 'images', 'prompt', 'chosen', 'rejected'; omit images_field) ---
+dataset: /mnt/halo/data/pilots/p2_smpo_vlm
+pad_token: <pad>
+
+# --- SMPO Hyperparameters (mandatory chosen_sft_ratio: 1.0!) ---
+beta: 1.0
+loss_type: smooth_lower_bound
+use_margin_schedule: true
+initial_margin: 0.15
+target_margin: 0.35
+chosen_sft_ratio: 1.0
+padding_free: false
+
+# --- Sequence budgets (prompt + <=1120 image tokens <= 3072) ---
+max_length: 4096
+max_prompt_length: 3072
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 2
+max_steps: 20
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 2
+gradient_checkpointing: true
+bf16: true
+
+# --- PEFT (fresh Stage-2 language attention LoRA) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# --- Output & logging ---
+output_dir: /mnt/halo/checkpoints/pilot_p2_smpo_vlm
+overwrite_output_dir: true
+eval_strategy: "no"
+generate_eval_examples: false
+save_strategy: steps
+save_steps: 20
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 42

@@ -1,0 +1,52 @@
+# LucidMinistral Fallback (ft-mistral): Ministral-3-8B-Instruct-2512-BF16 Vision-Frozen LM-Only LoRA SFT in Halo 1.3.0.
+# Reference: agent-docs/models/ministral3.md & examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+  - /tmp/ministral3_8b_arm_h/hf_dataset
+conversation_field: messages
+images_field: images
+train_on_completions_only: true
+assistant_message_template: "[/INST]"
+
+# --- Sequence & batch ---
+packing: false
+max_length: 8192
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1.0
+
+# --- Optimizer & precision ---
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.05
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+bf16: true
+
+# --- PEFT (strictly language_model.layers.* only; 0 Pixtral vision_tower or multi_modal_projector modules) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output & logging ---
+output_dir: /tmp/ministral3_8b_sft_adapter
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+log_decoded_samples: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+seed: 43
